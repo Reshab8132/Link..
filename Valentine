@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Aditi 💖</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffe6f0, #ffd6e8, #fff0f5);
+  animation: gradientMove 8s ease infinite alternate;
+}
+
+.container {
+  text-align: center;
+  background: rgba(255,255,255,0.35);
+  backdrop-filter: blur(15px);
+  padding: 40px;
+  border-radius: 30px;
+  box-shadow: 0 15px 50px rgba(255, 182, 193, 0.4);
+  max-width: 350px;
+}
+
+img {
+  width: 100%;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1 {
+  font-size: 1.8rem;
+  color: #d63384;
+  margin-bottom: 20px;
+}
+
+.buttons {
+  position: relative;
+  margin-top: 20px;
+}
+
+button {
+  padding: 12px 30px;
+  font-size: 1rem;
+  margin: 10px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yesBtn {
+  background: #ff5d8f;
+  color: white;
+  box-shadow: 0 5px 20px rgba(255, 105, 180, 0.5);
+}
+
+#yesBtn:hover {
+  transform: scale(1.1);
+}
+
+#noBtn {
+  background: #ffc2d1;
+  color: #a4133c;
+  position: absolute;
+}
+
+#message {
+  margin-top: 20px;
+  font-size: 1.2rem;
+  color: #c9184a;
+  display: none;
+}
+
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 18px;
+  animation: floatUp 6s linear infinite;
+  color: #ff5d8f;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+@keyframes gradientMove {
+  0% { background: linear-gradient(135deg, #ffe6f0, #ffd6e8); }
+  100% { background: linear-gradient(135deg, #fff0f5, #ffe6f0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <img src="aditi.jpg" alt="Us 💕">
+
+  <h1>Aditi 💖<br>Will You Be My Girlfriend?</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes 💕</button>
+    <button id="noBtn">No 🙈</button>
+  </div>
+
+  <div id="message">You just made me the luckiest guy alive 🥰💗</div>
+</div>
+
+<!-- Background Music (Trending Romantic Song Instrumental) -->
+<audio id="bgMusic" autoplay loop>
+  <source src="https://www2.cs.uic.edu/~i101/SoundFiles/BetterDays.mp3" type="audio/mp3">
+</audio>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const message = document.getElementById("message");
+
+yesBtn.addEventListener("click", () => {
+  message.style.display = "block";
+  createHearts(40);
+});
+
+noBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+  const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+function createHearts(num) {
+  for (let i = 0; i < num; i++) {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 6000);
+  }
+}
+</script>
+
+</body>
+</html>
